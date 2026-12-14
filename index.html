@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#ffd6e7,#f8b8d0,#e8c9ff);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  color: #6c2850;
+}
+.card {
+  background: rgba(255,255,255,.88);
+  width: min(90%, 390px);
+  padding: 28px 22px;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px #a64b7540;
+}
+h1 { color: #d63384; }
+.photo {
+  width: 190px;
+  height: 190px;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 4px solid #ff9fc5;
+  display: none;
+  margin: 15px auto;
+}
+input { max-width: 100%; margin: 12px; }
+button {
+  border: 0;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 7px;
+}
+.yes { background: #e83e8c; color: white; }
+.maybe { background: #ffe0ed; color: #a52b62; }
+#message {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:35px">💗</div>
+  <h1>A Little Question...</h1>
+  <p>I have something to ask you.</p>
+
+  <label for="upload">Add your favourite photo ❤️</label><br>
+  <input type="file" id="upload" accept="image/*">
+  <img id="photo" class="photo" alt="Your photo">
+
+  <h2>Do you like me? 🥺</h2>
+  <p>No pressure... just asking! 💕</p>
+
+  <button class="yes" onclick="answer('yes')">Yes ❤️</button>
+  <button class="maybe" onclick="answer('maybe')">Maybe 😊</button>
+
+  <div id="message"></div>
+  <p style="font-size:12px;color:#aa6687">
+    Made with a little courage and lots of kindness.
+  </p>
+  <button class="maybe" onclick="savePage()">Save this page 💌</button>
+</div>
+
+<script>
+const upload = document.getElementById("upload");
+const photo = document.getElementById("photo");
+
+upload.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    photo.src = e.target.result;
+    photo.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
+
+function answer(choice) {
+  const message = document.getElementById("message");
+  if (choice === "yes") {
+    message.innerHTML = "Awww! That made my day! ❤️🥰";
+  } else {
+    message.innerHTML = "That's okay! Take your time. 😊";
+  }
+}
+
+function savePage() {
+  const html = "<!DOCTYPE html>\n" +
+    document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:"text/html"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "A-Little-Question.html";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}, 650);
+</script>
+</body>
+</html>
