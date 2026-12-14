@@ -1,178 +1,181 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head> 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Question ❤️</title>
+<title>Don't Be Sad ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #ffd6e7, #f8b8d0, #e8c9ff);
+  background: linear-gradient(135deg, #180014, #500020, #160018);
+  color: white;
   font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  overflow-x: hidden;
-  color: #6c2850;
-}
-
-.card {
-  background: rgba(255,255,255,.9);
-  width: min(90%, 390px);
-  padding: 28px 22px;
-  border-radius: 25px;
-  box-shadow: 0 12px 40px #a64b7540;
-  margin: 20px 0;
-  position: relative;
-  z-index: 2;
+  overflow: hidden;
 }
 
 h1 {
-  color: #d63384;
+  color: #ffb6ca;
+  font-size: 32px;
+  animation: glow 2s infinite alternate;
 }
 
-.photo {
-  width: 190px;
-  height: 190px;
-  border-radius: 22px;
-  object-fit: cover;
-  border: 4px solid #ff9fc5;
-  display: block;
-  margin: 18px auto;
+p {
+  color: #ffdce7;
+  font-size: 17px;
 }
 
-button {
-  border: 0;
-  padding: 13px 23px;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 7px;
-  transition: transform .2s;
+.rose {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  margin-top: 25px;
 }
 
-button:hover {
-  transform: scale(1.06);
+.stem {
+  position: absolute;
+  width: 7px;
+  height: 145px;
+  background: #258b45;
+  left: 107px;
+  top: 95px;
+  border-radius: 10px;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: stem 2s forwards;
 }
 
-.yes {
-  background: #e83e8c;
-  color: white;
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 24px;
+  background: #39b75d;
+  border-radius: 100% 0 100% 0;
+  top: 175px;
+  left: 63px;
+  transform: rotate(-25deg) scale(0);
+  animation: leaf 1s 2s forwards;
 }
 
-.maybe {
-  background: #ffe0ed;
-  color: #a52b62;
+.leaf.right {
+  left: 110px;
+  top: 195px;
+  transform: rotate(35deg) scale(0);
+  animation: leaf 1s 2.3s forwards;
 }
 
-#message {
-  font-size: 19px;
-  font-weight: bold;
-  margin-top: 20px;
-  line-height: 1.5;
+.bloom {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  left: 45px;
+  top: 15px;
+  animation: open 3s 1.5s ease-out forwards;
+  transform: scale(0.1);
+}
+
+.petal {
+  position: absolute;
+  width: 75px;
+  height: 95px;
+  left: 28px;
+  top: 10px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(135deg, #ffb0c5, #ed174f, #a90035);
+  transform-origin: bottom center;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-5px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-5px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-5px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-5px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-5px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-5px); }
+
+.center {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  background: #9d002c;
+  border-radius: 50%;
+  top: 48px;
+  left: 46px;
+  box-shadow: 0 0 20px #ff8da9;
+}
+
+@keyframes stem {
+  to { transform: scaleY(1); }
+}
+
+@keyframes leaf {
+  to { transform: rotate(-25deg) scale(1); }
+}
+
+@keyframes open {
+  to { transform: scale(1); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ff6b9d; }
+  to { text-shadow: 0 0 25px #ff174f; }
 }
 
 .heart {
-  position: fixed;
-  bottom: -30px;
-  animation: float 5s linear forwards;
-  pointer-events: none;
-  z-index: 1;
+  position: absolute;
+  color: #ff80a8;
+  animation: float 5s linear infinite;
 }
 
 @keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+  from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  to { transform: translateY(-100vh) rotate(360deg); opacity: 1; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<h1>Don't Be Sad ❤️</h1>
+<p>Here's a little rose just for you 🌹</p>
 
-  <div style="font-size:40px">💗</div>
+<div class="rose">
+  <div class="stem"></div>
+  <div class="leaf"></div>
+  <div class="leaf right"></div>
 
-  <h1>A Little Question...</h1>
-
-  <p>I have something to ask you.</p>
-
-  <!-- Your photo -->
-  <img
-    src="her-photo.png"
-    class="photo"
-    alt="A special photo"
-  >
-
-  <h2>Do you like me? 🥺</h2>
-
-  <p>No pressure... just asking! 💕</p>
-
-  <button class="yes" onclick="answer('yes')">
-    Yes ❤️
-  </button>
-
-  <button class="maybe" onclick="answer('maybe')">
-    Maybe 😊
-  </button>
-
-  <div id="message"></div>
-
-  <p style="font-size:12px;color:#aa6687">
-    Made with a little courage and lots of kindness. 💌
-  </p>
-
+  <div class="bloom">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+  </div>
 </div>
 
+<h2>I love you ❤️</h2>
+<p>Keep smiling, you deserve all the happiness. 🥰</p>
+
 <script>
-
-function answer(choice) {
-
-  const message = document.getElementById("message");
-
-  if (choice === "yes") {
-    message.innerHTML =
-      "Awww! That made my day! ❤️🥰";
-  }
-
-  else {
-    message.innerHTML =
-      "That's okay! Take your time. 😊";
-  }
-
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
 }
-
-// Floating hearts animation
-setInterval(() => {
-
-  const h = document.createElement("div");
-
-  h.className = "heart";
-  h.textContent = "💗";
-
-  h.style.left = Math.random() * 100 + "vw";
-
-  h.style.fontSize =
-    (15 + Math.random() * 20) + "px";
-
-  document.body.appendChild(h);
-
-  setTimeout(() => h.remove(), 5000);
-
-}, 650);
-
 </script>
 
 </body>
 </html>
-
