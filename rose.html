@@ -1,0 +1,71 @@
+.rose-container {
+  display: flex;
+  justify-content: center;
+  margin: 50px auto;
+  height: 220px;
+}
+
+.rose {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  animation: grow 3s ease forwards;
+  transform: scale(0);
+}
+
+.petal {
+  position: absolute;
+  width: 75px;
+  height: 100px;
+  left: 52px;
+  top: 35px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 40% 30%, #ff8da5, #e60045 65%, #8b002c);
+  transform-origin: bottom center;
+  animation: bloom 2s ease forwards;
+  opacity: 0;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) scale(.1); animation-delay: 1s; }
+.petal:nth-child(2) { transform: rotate(60deg) scale(.1); animation-delay: 1.2s; }
+.petal:nth-child(3) { transform: rotate(120deg) scale(.1); animation-delay: 1.4s; }
+.petal:nth-child(4) { transform: rotate(180deg) scale(.1); animation-delay: 1.6s; }
+.petal:nth-child(5) { transform: rotate(240deg) scale(.1); animation-delay: 1.8s; }
+.petal:nth-child(6) { transform: rotate(300deg) scale(.1); animation-delay: 2s; }
+
+@keyframes bloom {
+  to {
+    opacity: 1;
+    transform: rotate(var(--angle, 0deg)) scale(1);
+  }
+}
+
+@keyframes grow {
+  to { transform: scale(1); }
+}
+
+.rose-center {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: #9d002f;
+  border-radius: 50%;
+  top: 90px;
+  left: 72px;
+  z-index: 5;
+  box-shadow: 0 0 20px #ff174f;
+}
+<div class="rose-container">
+  <div class="rose">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="rose-center"></div>
+  </div>
+</div>
+
+<h2>Don't be sad ❤️</h2>
+<p>You deserve happiness. 🌹</p>
