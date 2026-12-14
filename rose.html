@@ -1,71 +1,181 @@
-.rose-container {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Be Sad ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #180014, #500020, #160018);
+  color: white;
+  font-family: Arial, sans-serif;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  margin: 50px auto;
-  height: 220px;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  color: #ffb6ca;
+  font-size: 32px;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  color: #ffdce7;
+  font-size: 17px;
 }
 
 .rose {
   position: relative;
-  width: 180px;
-  height: 180px;
-  animation: grow 3s ease forwards;
-  transform: scale(0);
+  width: 220px;
+  height: 260px;
+  margin-top: 25px;
+}
+
+.stem {
+  position: absolute;
+  width: 7px;
+  height: 145px;
+  background: #258b45;
+  left: 107px;
+  top: 95px;
+  border-radius: 10px;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: stem 2s forwards;
+}
+
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 24px;
+  background: #39b75d;
+  border-radius: 100% 0 100% 0;
+  top: 175px;
+  left: 63px;
+  transform: rotate(-25deg) scale(0);
+  animation: leaf 1s 2s forwards;
+}
+
+.leaf.right {
+  left: 110px;
+  top: 195px;
+  transform: rotate(35deg) scale(0);
+  animation: leaf 1s 2.3s forwards;
+}
+
+.bloom {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  left: 45px;
+  top: 15px;
+  animation: open 3s 1.5s ease-out forwards;
+  transform: scale(0.1);
 }
 
 .petal {
   position: absolute;
   width: 75px;
-  height: 100px;
-  left: 52px;
-  top: 35px;
+  height: 95px;
+  left: 28px;
+  top: 10px;
   border-radius: 50% 50% 45% 45%;
-  background: radial-gradient(circle at 40% 30%, #ff8da5, #e60045 65%, #8b002c);
+  background: linear-gradient(135deg, #ffb0c5, #ed174f, #a90035);
   transform-origin: bottom center;
-  animation: bloom 2s ease forwards;
-  opacity: 0;
 }
 
-.petal:nth-child(1) { transform: rotate(0deg) scale(.1); animation-delay: 1s; }
-.petal:nth-child(2) { transform: rotate(60deg) scale(.1); animation-delay: 1.2s; }
-.petal:nth-child(3) { transform: rotate(120deg) scale(.1); animation-delay: 1.4s; }
-.petal:nth-child(4) { transform: rotate(180deg) scale(.1); animation-delay: 1.6s; }
-.petal:nth-child(5) { transform: rotate(240deg) scale(.1); animation-delay: 1.8s; }
-.petal:nth-child(6) { transform: rotate(300deg) scale(.1); animation-delay: 2s; }
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-5px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-5px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-5px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-5px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-5px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-5px); }
 
-@keyframes bloom {
-  to {
-    opacity: 1;
-    transform: rotate(var(--angle, 0deg)) scale(1);
-  }
+.center {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  background: #9d002c;
+  border-radius: 50%;
+  top: 48px;
+  left: 46px;
+  box-shadow: 0 0 20px #ff8da9;
 }
 
-@keyframes grow {
+@keyframes stem {
+  to { transform: scaleY(1); }
+}
+
+@keyframes leaf {
+  to { transform: rotate(-25deg) scale(1); }
+}
+
+@keyframes open {
   to { transform: scale(1); }
 }
 
-.rose-center {
-  position: absolute;
-  width: 35px;
-  height: 35px;
-  background: #9d002f;
-  border-radius: 50%;
-  top: 90px;
-  left: 72px;
-  z-index: 5;
-  box-shadow: 0 0 20px #ff174f;
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ff6b9d; }
+  to { text-shadow: 0 0 25px #ff174f; }
 }
-<div class="rose-container">
-  <div class="rose">
+
+.heart {
+  position: absolute;
+  color: #ff80a8;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  to { transform: translateY(-100vh) rotate(360deg); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Don't Be Sad ❤️</h1>
+<p>Here's a little rose just for you 🌹</p>
+
+<div class="rose">
+  <div class="stem"></div>
+  <div class="leaf"></div>
+  <div class="leaf right"></div>
+
+  <div class="bloom">
     <div class="petal"></div>
     <div class="petal"></div>
     <div class="petal"></div>
     <div class="petal"></div>
     <div class="petal"></div>
     <div class="petal"></div>
-    <div class="rose-center"></div>
+    <div class="center"></div>
   </div>
 </div>
 
-<h2>Don't be sad ❤️</h2>
-<p>You deserve happiness. 🌹</p>
+<h2>I love you ❤️</h2>
+<p>Keep smiling, you deserve all the happiness. 🥰</p>
+
+<script>
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
