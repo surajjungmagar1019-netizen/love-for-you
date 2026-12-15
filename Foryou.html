@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #200018, #65002d, #21001c);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  padding: 25px;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffb5ce;
+  font-size: 34px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 15px #ff4081;
+}
+
+p {
+  color: #ffe0eb;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+  margin: 25px;
+}
+
+button {
+  background: #ff3978;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff3978;
+  margin-top: 20px;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#message {
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ff8bad;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+.rose {
+  font-size: 75px;
+  animation: bounce 2s infinite;
+  margin: 15px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="first">
+    <h1>Hey You ❤️</h1>
+    <p>I have something special to tell you...</p>
+
+    <div class="envelope" onclick="openLove()">💌</div>
+
+    <p>Tap the letter to open it</p>
+    <button onclick="openLove()">Open My Letter ❤️</button>
+  </div>
+
+  <div id="message">
+    <h1>I Love You ❤️</h1>
+
+    <div class="rose">🌹</div>
+
+    <p>
+      You are someone special to me.<br>
+      Your smile makes ordinary moments beautiful.
+    </p>
+
+    <p>
+      I just wanted to remind you that<br>
+      you deserve happiness, love and smiles.
+    </p>
+
+    <h2 style="color:#ffb5ce;margin-top:25px;">
+      Forever Special ❤️
+    </h2>
+  </div>
+
+</div>
+
+<script>
+function openLove() {
+  document.getElementById("first").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+
+for (let i = 0; i < 25; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 7 + "s";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
